@@ -1,0 +1,10 @@
+{
+    "name": "AgenticStudio.Editor",
+    "rootNamespace": "AgenticStudio.Editor",
+    "references": ["AgenticStudio.Runtime"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

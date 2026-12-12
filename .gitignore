@@ -1,0 +1,11 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# local Claude settings (personal permissions, never commit)
+**/.claude/settings.local.json
+# build artifacts of the compile check
+/build/
+*.dll
+*.pdb

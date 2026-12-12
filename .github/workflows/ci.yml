@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  hooks:
+    name: Hook regression tests
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        shell: bash
+        run: for f in template/.claude/hooks/*.sh scripts/install.sh tests/*.sh; do bash -n "$f"; done
+      - name: Hook tests
+        shell: bash
+        run: bash tests/hooks.test.sh
+
+  installer:
+    name: Installer smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install into a fake Unity project twice (no overwrite)
+        run: |
+          P=$RUNNER_TEMP/fake
+          mkdir -p $P/ProjectSettings $P/Packages
+          echo "m_EditorVersion: 6000.3.0f1" > $P/ProjectSettings/ProjectVersion.txt
+          printf '{\n  "dependencies": {\n    "com.unity.ugui": "2.0.0"\n  }\n}\n' > $P/Packages/manifest.json
+          echo "# mine" > $P/CLAUDE.md
+          bash scripts/install.sh $P --add-package
+          bash scripts/install.sh $P --add-package
+          grep -q '# mine' $P/CLAUDE.md
+          test -f $P/CLAUDE.md.agentic-new
+          test "$(grep -c agentic-studio $P/Packages/manifest.json)" = 1
+          python3 -c "import json,sys; json.load(open('$P/Packages/manifest.json'))"
+
+  json:
+    name: JSON validity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in template/.claude/settings.json packages/com.agentic-studio.unity-tools/package.json packages/com.agentic-studio.unity-tools/*/*.asmdef; do
+            python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" && echo "ok $f"
+          done
+
+# The C# compile check needs a Unity editor install (tests/compile-check.sh). It is run locally, or in CI with a
+# licensed Unity image (e.g. GameCI) — not included here to keep the workflow license-free.

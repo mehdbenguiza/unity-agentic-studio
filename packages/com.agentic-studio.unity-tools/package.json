@@ -1,0 +1,12 @@
+{
+  "name": "com.agentic-studio.unity-tools",
+  "version": "0.1.0",
+  "displayName": "Agentic Studio Unity Tools",
+  "description": "Editor tooling that makes AI-agent scene edits safe and verifiable: scoped edits with dry runs, JSON rollback logs, off-screen scene capture with before/after montages, and a room-aware light-leak scanner.",
+  "unity": "2022.3",
+  "author": {
+    "name": "mehdbenguiza"
+  },
+  "license": "MIT",
+  "keywords": ["ai", "agents", "editor", "tooling", "safety", "lighting"]
+}
