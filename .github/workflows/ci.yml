@@ -12,7 +12,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Shell syntax
         shell: bash
         run: for f in template/.claude/hooks/*.sh scripts/install.sh tests/*.sh; do bash -n "$f"; done
@@ -24,7 +24,7 @@ jobs:
     name: Installer smoke test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install into a fake Unity project twice (no overwrite)
         run: |
           P=$RUNNER_TEMP/fake
@@ -43,7 +43,7 @@ jobs:
     name: JSON validity
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: |
           for f in template/.claude/settings.json packages/com.agentic-studio.unity-tools/package.json packages/com.agentic-studio.unity-tools/*/*.asmdef; do
             python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" && echo "ok $f"
