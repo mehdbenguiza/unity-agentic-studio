@@ -30,10 +30,16 @@ if [ "$ADD_PKG" = "--add-package" ]; then
     echo "Package already in manifest.json."
   else
     cp "$M" "$M.bak-agentic"
-    # Portable (GNU/BSD): insert the entry right after the first "dependencies": { line.
-    awk -v entry="    \"com.agentic-studio.unity-tools\": \"$PKG\"," '
-      !done && /"dependencies"[[:space:]]*:[[:space:]]*\{/ { print; print entry; done = 1; next } { print }
-      END { if (!done) exit 3 }' "$M.bak-agentic" > "$M" \
+    # Portable (GNU/BSD): insert the entry right after the first "dependencies": {, with a trailing comma only if the
+    # block is not empty, so a one-line or empty manifest stays valid JSON.
+    awk -v entry="\"com.agentic-studio.unity-tools\": \"$PKG\"" '
+      { s = s $0 "\n" }
+      END {
+        if (!match(s, /"dependencies"[ \t\r\n]*:[ \t\r\n]*\{/)) exit 3
+        pre = substr(s, 1, RSTART + RLENGTH - 1); post = substr(s, RSTART + RLENGTH)
+        rest = post; sub(/^[ \t\r\n]+/, "", rest)
+        printf "%s\n    %s%s%s", pre, entry, (substr(rest, 1, 1) == "}" ? "" : ","), post
+      }' "$M.bak-agentic" > "$M" \
       || { cp "$M.bak-agentic" "$M"; echo "No \"dependencies\" block found; manifest.json left unchanged."; exit 1; }
     echo "Added com.agentic-studio.unity-tools to manifest.json (backup: manifest.json.bak-agentic)."
   fi

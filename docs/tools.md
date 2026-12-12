@@ -59,6 +59,22 @@ How the scan works:
 - The scan is read-only. Fixing is up to you or the `light-leak-fix` skill.
 - It is an estimate: it ignores light cookies and baked lighting, and uses an approximate falloff. Confirm with captures.
 
+## OcclusionValidator
+
+```csharp
+var views = new List<OcclusionValidator.View> {
+    new OcclusionValidator.View("living_room", new Vector3(4, 1.6f, -10), new Vector3(10, 1.4f, -12)),
+    new OcclusionValidator.View("street", new Vector3(30, 1.7f, -45), new Vector3(10, 2f, -20)) };
+var report = OcclusionValidator.Run(views, "Captures/occlusion");
+Debug.Log(report.Summary());
+```
+
+- Renders each view twice, with occlusion culling on and off, writes both images and reports the share of pixels that
+  differ. A correct bake gives 0 %: occlusion must only remove what the camera could not see anyway.
+- Read-only: the scene is not modified or dirtied.
+- It checks correctness, not the gain. Measure the gain in Play Mode with the `Batches Count` profiler counter, with
+  occlusion on vs off.
+
 ## Blender template (`tools/blender/procedural_mesh_template.py`)
 
 Write geometry in Unity coordinates. `U()` converts it to Blender coordinates, and the FBX export converts it back

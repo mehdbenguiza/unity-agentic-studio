@@ -31,6 +31,14 @@ Ways to sample:
 For networked games, measure on the **host**, since it carries both server and client work. If relevant, also measure
 a client.
 
+### Same-session A/B in the editor
+Editor frame times drift upward over a long session (many Play Mode entries, captures, imports). Numbers from two
+different sessions are not comparable. Instead:
+- compare variants **inside one Play Mode session**, alternating them at each position (A, B, C, then the next
+  position);
+- across sessions, compare only deterministic counters (batches, SetPass calls, shadow casters), not milliseconds;
+- say in the report that editor timings are higher than a build's.
+
 ## 3. Compare
 Present one table per position (before → after, difference), plus the control position. If the control moved too,
 the run is noisy: measure again.

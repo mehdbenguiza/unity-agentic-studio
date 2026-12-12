@@ -65,7 +65,7 @@ yourself whether agentic game development is feasible.
    ScopedEdit  → refuses anything outside the named hierarchy root, dry run    │
    RollbackLog → JSON snapshot of every object before it changes              │
    SceneCapture→ before/after renders of the zone AND its neighbours ──────────┘
-   LightLeakScanner, RoomVolume
+   LightLeakScanner, RoomVolume, OcclusionValidator
         │
         ▼
  guard hooks + deny rules: no destructive git, no .meta edits, no forbidden packages,
@@ -141,6 +141,7 @@ lists what it does badly.
 | Hooks block/ask/allow as documented | ✅ `bash tests/hooks.test.sh` — 32 cases |
 | Tools package compiles against Unity 6000.3 assemblies | ✅ `bash tests/compile-check.sh` |
 | Blender template exports a valid FBX | ✅ run headless with Blender 5.2 |
+| `OcclusionValidator` | ✅ compiles against 6000.3. The same on/off comparison, run as a project script, validated a real rebake (0 % difference on 24 views). ⚠️ Not yet run from the package in the demo project |
 | Tools package behaviour in a live editor | ✅ 21/21 assertions in Unity 6000.3.23f1: scope guard, dry run, apply, rollback restore, light-leak scan and fix. See the [run report](evals/results/2026-12-12-live-editor/README.md) |
 | Eval 03 rubric score | ⚠️ 14/16, **self-assessed** (the run was scripted by the agent itself). Independent reruns are welcome |
 | Evals 01, 02, 04 (full), 05 with an agent on a real project | ⚠️ not yet published |

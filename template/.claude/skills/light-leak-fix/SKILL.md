@@ -20,6 +20,8 @@ user-invocable: true
      plane of 0.1.
    - Renderers that enclose a fixed light (shade, globe, bulb) get `ShadowCastingMode.Off`. Otherwise the lamp is black.
    - Alternative for a weak leak: reduce the range.
+   - Upward ceiling-fill spots with a wide cone can leak through the slab above even with shadows: lower the shadow
+     bias, or use a shadowed point light placed above the furniture (see `rendering.md`).
 4. **Verify**:
    - Capture the leaking room and the source room, with and without the fix.
    - Measure the brightness per view: if a room got much darker, find which light lost its contribution. It may be a

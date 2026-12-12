@@ -38,6 +38,16 @@ jobs:
           test -f $P/CLAUDE.md.agentic-new
           test "$(grep -c agentic-studio $P/Packages/manifest.json)" = 1
           python3 -c "import json,sys; json.load(open('$P/Packages/manifest.json'))"
+      - name: Manifest edge cases stay valid JSON (one-line, empty block)
+        run: |
+          for m in '{"dependencies":{}}' '{"dependencies":{"com.unity.ugui":"2.0.0"}}' '{\n  "dependencies": {\n  }\n}'; do
+            P=$RUNNER_TEMP/edge_$RANDOM
+            mkdir -p $P/ProjectSettings $P/Packages
+            echo "m_EditorVersion: 6000.3.0f1" > $P/ProjectSettings/ProjectVersion.txt
+            printf "$m\n" > $P/Packages/manifest.json
+            bash scripts/install.sh $P --add-package
+            python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert 'com.agentic-studio.unity-tools' in d['dependencies']" $P/Packages/manifest.json
+          done
 
   json:
     name: JSON validity

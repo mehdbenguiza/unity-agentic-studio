@@ -40,7 +40,12 @@ if ($AddPackage) {
         Copy-Item $manifest "$manifest.bak-agentic"
         $pkg = 'file:' + ((Join-Path $Repo 'packages/com.agentic-studio.unity-tools') -replace '\\', '/')
         $regex = [regex]'"dependencies"\s*:\s*\{'
-        $text = $regex.Replace($text, "`"dependencies`": {`n    `"com.agentic-studio.unity-tools`": `"$pkg`",", 1)
+        $m = $regex.Match($text)
+        if (-not $m.Success) { Write-Host 'No "dependencies" block found; manifest.json left unchanged.'; exit 1 }
+        # Trailing comma only if the block is not empty, so a one-line or empty manifest stays valid JSON.
+        $after = $text.Substring($m.Index + $m.Length).TrimStart()
+        $comma = if ($after.StartsWith('}')) { '' } else { ',' }
+        $text = $text.Substring(0, $m.Index + $m.Length) + "`n    `"com.agentic-studio.unity-tools`": `"$pkg`"$comma" + $text.Substring($m.Index + $m.Length)
         [System.IO.File]::WriteAllText($manifest, $text, (New-Object System.Text.UTF8Encoding($false)))
         Write-Host 'Added com.agentic-studio.unity-tools to manifest.json (backup: manifest.json.bak-agentic).'
     }
