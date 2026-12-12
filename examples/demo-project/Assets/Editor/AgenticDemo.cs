@@ -207,10 +207,10 @@ namespace AgenticDemo
 
             var camPos = new Vector3(0, 10.5f, -27f);
             var overlay = new GameObject("DemoOverlay").transform;
-            var status = Label("", new Vector3(0, 9.6f, -13f), camPos, 0.032f, Color.white, overlay);
-            Label("HouseA", new Vector3(-8f, 5.6f, 0), camPos, 0.05f, new Color(1f, 0.95f, 0.8f), overlay);
-            Label("HouseB  (target)", new Vector3(8f, 5.6f, 0), camPos, 0.05f, new Color(0.75f, 1f, 0.8f), overlay);
-            Label("Street", new Vector3(-12.5f, 1.8f, -12.2f), camPos, 0.04f, new Color(1f, 0.95f, 0.8f), overlay);
+            var status = Label("", new Vector3(0, 9.3f, -13f), camPos, 0.05f, Color.white, overlay);
+            Label("HouseA", new Vector3(-8f, 5.6f, 0), camPos, 0.075f, new Color(1f, 0.95f, 0.8f), overlay);
+            Label("HouseB  (target)", new Vector3(8f, 5.6f, 0), camPos, 0.075f, new Color(0.75f, 1f, 0.8f), overlay);
+            Label("Street", new Vector3(-12.5f, 1.8f, -12.2f), camPos, 0.065f, new Color(1f, 0.95f, 0.8f), overlay);
 
             Directory.CreateDirectory("Assets/Demo");
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), "Assets/Demo/Eval03.unity");

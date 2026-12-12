@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Unity | 6000.3.23f1, Built-in render pipeline, Windows, `-batchmode` (a real editor, with GPU rendering) |
-| Package | `com.agentic-studio.unity-tools` 0.1.1, installed by `file:` path |
+| Package | `com.agentic-studio.unity-tools` 0.1.1, installed both by `file:` path and from the public Git URL (21/21 both times) |
 | Script | [`examples/demo-project/Assets/Editor/AgenticDemo.cs`](../../../examples/demo-project/Assets/Editor/AgenticDemo.cs) |
 | Result | **21 / 21 checks passed** — full output in [`demo_log.txt`](demo_log.txt) |
 
@@ -33,8 +33,8 @@ Street (200). A naive filter (`material == FenceWhite`) matches **560 renderers 
 | After apply: HouseB fully green; HouseA and Street untouched; no green outside HouseB | PASS ×4 |
 | The shared prefab asset is unchanged (instance edit only) | PASS |
 | Rollback log: one snapshot per changed renderer (360 entries incl. GameObjects) | PASS ([excerpt](rollback_log_excerpt.json)) |
-| Neighbour view (HouseA): mean luminance 0.6517 → 0.6501 (Δ 0.0016, JPEG/shadow noise) | PASS (threshold 0.002) |
-| Target view (HouseB): mean luminance 0.6471 → 0.6074 | PASS |
+| Neighbour view (HouseA): mean luminance 0.6520 → 0.6504 (Δ 0.0016, JPEG/shadow noise) | PASS (threshold 0.002) |
+| Target view (HouseB): mean luminance 0.6477 → 0.6080 | PASS |
 | `RollbackLog.Restore()` from the JSON file: 360 restored, 0 missing; scene back to white | PASS ×2 |
 
 | Target (before → after) | Neighbour (before → after) |
