@@ -17,7 +17,19 @@ juger par vous-même si le développement de jeux par agents est faisable.
 | | |
 |:-:|:-:|
 | ![avant](docs/case-studies/images/leak_before.jpg) | ![après](docs/case-studies/images/leak_after.jpg) |
-| *La lumière rouge d'une chambre noire à l'étage traverse le plancher jusqu'à la salle de bain* | *Trouvée par un scan de rayons et corrigée par un agent, avec un journal de retour arrière* |
+| *La lumière rouge d'une chambre noire à l'étage traverse le plancher jusqu'à la salle de bain* | *Diagnostiquée lumière par lumière et corrigée par un agent, avec un journal de retour arrière* |
+
+### Démo dans un vrai éditeur Unity : 21/21 vérifications réussies
+
+![Démo](docs/demo/scoped-edit-demo.gif)
+
+*Un même prefab de clôture est partagé par deux maisons et la rue. Quand on demande de peindre seulement celle de
+HouseB :*
+1. *le passage à blanc garde 180 objets et en refuse 380 ;*
+2. *la modification ne touche que HouseB ;*
+3. *le journal JSON remet la scène à l'état initial.*
+
+*[Rapport complet](evals/results/2026-12-12-live-editor/README.md).*
 
 ## Contenu
 

@@ -1,0 +1,6 @@
+{
+    "name": "AgenticDemo.Editor",
+    "references": ["AgenticStudio.Editor", "AgenticStudio.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false
+}

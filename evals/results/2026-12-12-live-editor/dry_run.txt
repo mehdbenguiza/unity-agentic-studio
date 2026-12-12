@@ -1,0 +1,21 @@
+DRY RUN 'paint HouseB fence dark green' — scope: HouseB/ — 180 in scope, 380 refused
+  IN SCOPE HouseB/ : 180
+      HouseB/Fence/FenceSection_03/Post0
+      HouseB/Fence/FenceSection_16/RailLow
+      HouseB/Fence/FenceSection_02/Post0
+      HouseB/Fence/FenceSection_16/RailHigh
+      … 176 more
+  !! Matches OUTSIDE the scope were refused. If they were meant to change, the request
+  !! names a different zone; if not, your filter is too broad. Review before applying.
+  REFUSED  Street/ : 200
+      Street/StreetFence/FenceSection_14/Picket0
+      Street/StreetFence/FenceSection_12/Picket5
+      Street/StreetFence/FenceSection_09/Picket3
+      Street/StreetFence/FenceSection_15/Post0
+      … 196 more
+  REFUSED  HouseA/ : 180
+      HouseA/Fence/FenceSection_01/Post1
+      HouseA/Fence/FenceSection_06/Picket5
+      HouseA/Fence/FenceSection_08/Post1
+      HouseA/Fence/FenceSection_13/Post0
+      … 176 more

@@ -1,0 +1,3 @@
+Light-leak scan: 2 unshadowed lights, 2 leaking, 0 outside every RoomVolume.
+  Building/DarkroomRedLight  [Darkroom] → Bathroom (1.125)
+  Building/BathroomLamp  [Bathroom] → Darkroom (0.115)

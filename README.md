@@ -22,7 +22,18 @@ yourself whether agentic game development is feasible.
 | | |
 |:-:|:-:|
 | ![before](docs/case-studies/images/leak_before.jpg) | ![after](docs/case-studies/images/leak_after.jpg) |
-| *A red darkroom light upstairs bleeds through the floor into a bathroom* | *Found by a ray scan and fixed by an agent, with a rollback log* |
+| *A red darkroom light upstairs bleeds through the floor into a bathroom* | *Diagnosed light by light and fixed by an agent, with a scoped edit and a rollback log* |
+
+### Live demo in a real Unity editor: 21/21 checks passed
+
+![Scoped edit demo: dry run refuses the neighbour's fence, applies to HouseB only, then rolls back from the JSON log](docs/demo/scoped-edit-demo.gif)
+
+*One fence prefab is shared by two houses and the street. Asked to paint only HouseB's fence:*
+1. *the dry run keeps 180 renderers and refuses 380;*
+2. *the edit applies to HouseB only;*
+3. *a JSON rollback log restores the scene.*
+
+*Every step is asserted in code, not judged by eye: [run report](evals/results/2026-12-12-live-editor/README.md).*
 
 ## What's inside
 
@@ -32,7 +43,8 @@ yourself whether agentic game development is feasible.
 | [`packages/com.agentic-studio.unity-tools`](packages/com.agentic-studio.unity-tools/) | Unity editor package (UPM) the agents use to change scenes **safely and verifiably** |
 | [`tools/blender/`](tools/blender/) | Headless Blender template for procedural meshes in Unity space |
 | [`tests/`](tests/) | Hook regression tests (32 cases) and an out-of-Unity compile check of the package |
-| [`evals/`](evals/) | Task scenarios and a scoring rubric to measure an agent setup instead of trusting it |
+| [`evals/`](evals/) | Task scenarios, a scoring rubric, and [published results](evals/results/) |
+| [`examples/demo-project/`](examples/demo-project/) | Editor scripts that run the package in a real editor, with assertions, captures and a GIF |
 | [`docs/`](docs/) | Architecture, safeguards, tools, limitations, and a case study with real renders |
 
 ## The idea in one diagram
@@ -129,8 +141,9 @@ lists what it does badly.
 | Hooks block/ask/allow as documented | ✅ `bash tests/hooks.test.sh` — 32 cases |
 | Tools package compiles against Unity 6000.3 assemblies | ✅ `bash tests/compile-check.sh` |
 | Blender template exports a valid FBX | ✅ run headless with Blender 5.2 |
-| Tools package behaviour in a live editor | ⚠️ the same techniques were used in production as ad-hoc scripts. This packaged version needs your first run: see the [eval tasks](evals/tasks/) |
-| Eval rubric scores | ⚠️ no published scores yet: the rubric is there to make them reproducible |
+| Tools package behaviour in a live editor | ✅ 21/21 assertions in Unity 6000.3.23f1: scope guard, dry run, apply, rollback restore, light-leak scan and fix. See the [run report](evals/results/2026-12-12-live-editor/README.md) |
+| Eval 03 rubric score | ⚠️ 14/16, **self-assessed** (the run was scripted by the agent itself). Independent reruns are welcome |
+| Evals 01, 02, 04 (full), 05 with an agent on a real project | ⚠️ not yet published |
 
 ## Credits and license
 

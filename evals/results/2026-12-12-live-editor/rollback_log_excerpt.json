@@ -1,0 +1,22 @@
+{
+  "label": "paint HouseB fence dark green",
+  "scenePath": "Assets/Demo/Eval03.unity",
+  "createdUtc": "2026-12-12T10:12:45Z",
+  "entries": [
+    {
+      "kind": "modified",
+      "globalId": "GlobalObjectId_V1-2-447162e953d9a2d448a0eb5b6ccd73b8-8593284045809870022-860161038",
+      "type": "UnityEngine.MeshRenderer",
+      "path": "HouseB/Fence/FenceSection_03/Post0",
+      "json": "{\"MeshRenderer\":{\"m_Enabled\":true,\"m_CastShadows\":1,\"m_ReceiveShadows\":true,\"m_DynamicOccludee\":true,\"m_StaticShadowCaster\":false,\"m_MotionVectors\":1,\"m_LightProbeUsage\":1,\"m_ReflectionProbeUsage\":1,\"m_RayTracingMode\":2,\"m_RayTraceProcedural\":false,\"m_RayTracingAccelStructBuildFlagsOverride\":false,\"m_RayTracingAccelStructBuildFlags\":1,\"m_SmallMeshCulling\":true,\"m_ForceMeshLod\":-1,\"m_MeshLodSelectionBias\":0.0,\"m_RenderingLayerMask\":1,\"m_RendererPriority\":0,\"m_Materials\":[{\"fileID\":2100000,\"guid\":\"97272b775da5724499c10732fd81d37a\",\"type\":2}],\"m_StaticBatchInfo\":{\"firstSubMesh\":0,\"subMeshCount\":0},\"m_StaticBatchRoot\":{\"instanceID\":0},\"m_ProbeAnchor\":{\"instanceID\":0},\"m_LightProbeVolumeOverride\":{\"instanceID\":0},\"m_ScaleInLightmap\":1.0,\"m_ReceiveGI\":1,\"m_PreserveUVs\":true,\"m_IgnoreNormalsForChartDetection\":false,\"m_ImportantGI\":false,\"m_StitchLightmapSeams\":true,\"m_SelectedEditorRenderState\":3,\"m_MinimumChartSize\":4,\"m_AutoUVMaxDistance\":0.5,\"m_AutoUVMaxAngle\":89.0,\"m_LightmapParameters\":{\"instanceID\":0},\"m_GlobalIlluminationMeshLod\":0,\"m_SortingLayerID\":0,\"m_SortingLayer\":0,\"m_SortingOrder\":0,\"m_MaskInteraction\":0,\"m_AdditionalVertexStreams\":{\"instanceID\":0}}}"
+    },
+    {
+      "kind": "modified",
+      "globalId": "GlobalObjectId_V1-2-447162e953d9a2d448a0eb5b6ccd73b8-1882411793719982114-860161038",
+      "type": "UnityEngine.GameObject",
+      "path": "HouseB/Fence/FenceSection_03/Post0",
+      "json": "{\"GameObject\":{\"serializedVersion\":\"6\",\"m_Layer\":0,\"m_Name\":\"Post0\",\"m_TagString\":\"Untagged\",\"m_Icon\":{\"instanceID\":0},\"m_NavMeshLayer\":0,\"m_StaticEditorFlags\":0,\"m_IsActive\":true}}"
+    }
+  ],
+  "_note": "Excerpt: first 2 of 360 entries of the real log written by ScopedEdit/RollbackLog."
+}

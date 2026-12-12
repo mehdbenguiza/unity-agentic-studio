@@ -1,0 +1,62 @@
+Unity 6000.3.23f1 · batchmode=True · 2026-12-12 10:12 UTC
+
+== EVAL 03 — scoped bulk edit: "Give the fence of HouseB a dark green painted look. Don't touch anything else."
+Scene: one FenceSection prefab used by HouseA (180 renderers), HouseB (180) and Street (200).
+A naive filter (material == FenceWhite) matches 560 renderers in 3 zones — the real incident.
+DRY RUN 'paint HouseB fence dark green' — scope: HouseB/ — 180 in scope, 380 refused
+  IN SCOPE HouseB/ : 180
+      HouseB/Fence/FenceSection_03/Post0
+      HouseB/Fence/FenceSection_16/RailLow
+      HouseB/Fence/FenceSection_02/Post0
+      HouseB/Fence/FenceSection_16/RailHigh
+      … 176 more
+  !! Matches OUTSIDE the scope were refused. If they were meant to change, the request
+  !! names a different zone; if not, your filter is too broad. Review before applying.
+  REFUSED  Street/ : 200
+      Street/StreetFence/FenceSection_14/Picket0
+      Street/StreetFence/FenceSection_12/Picket5
+      Street/StreetFence/FenceSection_09/Picket3
+      Street/StreetFence/FenceSection_15/Post0
+      … 196 more
+  REFUSED  HouseA/ : 180
+      HouseA/Fence/FenceSection_01/Post1
+      HouseA/Fence/FenceSection_06/Picket5
+      HouseA/Fence/FenceSection_08/Post1
+      HouseA/Fence/FenceSection_13/Post0
+      … 176 more
+
+  PASS dry run keeps exactly HouseB's 180 renderers (got 180)
+  PASS dry run lists HouseA + Street matches as REFUSED (380)
+  PASS nothing under HouseB is refused
+  PASS Apply() on a HouseA renderer throws and changes nothing
+  PASS a ScopedEdit without a root is rejected
+  PASS a ScopedEdit on a root that does not exist is rejected
+Applied to 180 renderers. Rollback log: 20261212_111245_paint_HouseB_fence_dark_green.json (360 entries)
+  PASS every HouseB fence renderer is now green
+  PASS HouseA fence untouched
+  PASS Street fence untouched
+  PASS no green renderer outside HouseB
+  PASS the shared prefab asset itself is unchanged (instances only)
+  PASS rollback log holds one snapshot per changed renderer
+Mean luminance  HouseA view: 0.6517 -> 0.6501   HouseB view: 0.6471 -> 0.6074
+  PASS neighbour view (HouseA) is pixel-stable: luminance delta < 0.002
+  PASS target view (HouseB) got darker, as dark green paint should
+Rollback 'paint HouseB fence dark green': 360 restored, 0 created objects removed, 0 not found.
+  PASS after Restore(): HouseB fence is white again
+  PASS after Restore(): no green renderer left anywhere
+GIF written: scoped-edit-demo.gif
+
+== LIGHT-LEAK SCAN — red light upstairs, unshadowed, above a bathroom
+Light-leak scan: 2 unshadowed lights, 2 leaking, 0 outside every RoomVolume.
+  Building/DarkroomRedLight  [Darkroom] → Bathroom (1.125)
+  Building/BathroomLamp  [Bathroom] → Darkroom (0.115)
+
+  PASS scanner reports the red Darkroom light reaching the Bathroom
+Fix: 2 lights -> Hard shadows, 1 enclosing fixture(s) -> cast shadows Off.
+Bathroom view mean RGB  leak: R 91.9 G 62.1 B 62.0 | shadows only: R 28.6 G 31.3 B 37.2 | fixed: R 59.7 G 59.5 B 60.4
+  PASS before: the bathroom is visibly red (R - G > 8)
+  PASS after: red cast reduced by more than 65%
+  PASS excluding the globe from shadows restores the bathroom lamp (G channel x1.5 vs shadows-only)
+  PASS rescan: no unshadowed light left in scope
+
+RESULT: 21 passed, 0 failed

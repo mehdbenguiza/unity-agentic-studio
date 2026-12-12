@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -37,7 +38,7 @@ namespace AgenticStudio.Editor
                 foreach (var l in Leaks.OrderByDescending(l => l.ReachedRooms.Values.Max()))
                 {
                     string rooms = string.Join(", ", l.ReachedRooms.OrderByDescending(kv => kv.Value)
-                                                                  .Select(kv => $"{kv.Key} ({kv.Value:0.000})"));
+                                                                  .Select(kv => kv.Key + " (" + kv.Value.ToString("0.000", CultureInfo.InvariantCulture) + ")"));
                     sb.AppendLine($"  {l.LightPath}  [{l.SourceRoom}] → {rooms}");
                 }
                 return sb.ToString();
